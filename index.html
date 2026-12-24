@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Tree Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="snow" id="snow"></div>
+
+<header>
+    <h1>🎄 Christmas Tree Studio</h1>
+    <p>Create Your Own Magical Christmas Tree!</p>
+</header>
+
+<main class="container">
+
+    <section class="tree-section">
+        <h2>Your Christmas Tree</h2>
+
+        <div class="tree-area" id="treeArea">
+            <div class="tree" id="tree">
+                <div class="star">⭐</div>
+                <div class="layer layer1"></div>
+                <div class="layer layer2"></div>
+                <div class="layer layer3"></div>
+                <div class="trunk"></div>
+                <div id="decorations"></div>
+            </div>
+        </div>
+
+        <p id="count">Decorations: 0</p>
+
+        <button onclick="undo()">↶ Undo</button>
+        <button onclick="resetTree()">Reset Tree</button>
+        <button onclick="downloadTree()">Download Tree</button>
+    </section>
+
+    <section class="controls">
+
+        <h2>Customize Your Tree</h2>
+
+        <h3>Choose Tree Style</h3>
+
+        <button onclick="changeStyle('classic')">Classic</button>
+        <button onclick="changeStyle('snowy')">Snowy</button>
+        <button onclick="changeStyle('pink')">Pink</button>
+        <button onclick="changeStyle('midnight')">Midnight</button>
+
+        <h3>Add Decorations</h3>
+
+        <div class="decorations">
+            <button onclick="selectDecoration('🔴')">🔴 Bauble</button>
+            <button onclick="selectDecoration('⭐')">⭐ Star</button>
+            <button onclick="selectDecoration('🔔')">🔔 Bell</button>
+            <button onclick="selectDecoration('🎀')">🎀 Ribbon</button>
+            <button onclick="selectDecoration('🍬')">🍬 Candy</button>
+            <button onclick="selectDecoration('❄️')">❄️ Snowflake</button>
+        </div>
+
+        <h3>Decoration Colour</h3>
+        <input type="color" id="decorationColor" value="#ffcc00">
+
+        <h3>Tree Colour</h3>
+        <input type="color" id="treeColor" value="#16734a"
+               onchange="changeTreeColor()">
+
+        <h3>Tree Options</h3>
+
+        <button onclick="toggleLights()" id="lightButton">
+            💡 Lights: ON
+        </button>
+
+        <button onclick="randomDecorations()">
+            ✨ Random Decoration
+        </button>
+
+        <label>
+            <input type="checkbox" id="snowToggle" checked
+                   onchange="toggleSnow()">
+            Falling Snow
+        </label>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Made with ❤️ for Christmas | Christmas Tree Studio 2026</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

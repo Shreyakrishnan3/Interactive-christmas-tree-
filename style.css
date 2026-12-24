@@ -1,0 +1,321 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #061b12, #17452e);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+}
+
+header {
+    padding: 25px;
+    background: #09251a;
+    border-bottom: 2px solid gold;
+}
+
+header h1 {
+    color: gold;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #ddd;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    padding: 30px;
+    flex-wrap: wrap;
+}
+
+.tree-section,
+.controls {
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #668b70;
+    width: 450px;
+}
+
+h2 {
+    color: gold;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #ffdc75;
+    margin: 20px 0 12px;
+}
+
+.tree-area {
+    height: 430px;
+    background: radial-gradient(#286344, #0b291b);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    cursor: crosshair;
+}
+
+.tree {
+    position: relative;
+    width: 300px;
+    height: 390px;
+    margin-top: 15px;
+}
+
+.layer {
+    position: absolute;
+    width: 0;
+    height: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 140px solid #16734a;
+}
+
+.layer1 {
+    top: 20px;
+    border-left-width: 75px;
+    border-right-width: 75px;
+    z-index: 3;
+}
+
+.layer2 {
+    top: 100px;
+    border-left-width: 105px;
+    border-right-width: 105px;
+    z-index: 2;
+}
+
+.layer3 {
+    top: 190px;
+    border-left-width: 135px;
+    border-right-width: 135px;
+    border-bottom-width: 170px;
+    z-index: 1;
+}
+
+.trunk {
+    position: absolute;
+    width: 45px;
+    height: 65px;
+    background: #88502b;
+    bottom: 0;
+    left: 128px;
+}
+
+.star {
+    position: absolute;
+    top: -20px;
+    left: 130px;
+    font-size: 40px;
+    z-index: 5;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        filter: brightness(0.8);
+    }
+    to {
+        filter: brightness(1.8);
+    }
+}
+
+.decoration {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 25px;
+    z-index: 6;
+    pointer-events: none;
+    animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+    from {
+        transform: translate(-50%, -50%) scale(0);
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+button {
+    padding: 10px 14px;
+    margin: 5px;
+    background: #d4ad43;
+    color: #14291c;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+input[type="color"] {
+    width: 60px;
+    height: 35px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+.decorations {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#count {
+    margin: 15px;
+    color: gold;
+}
+
+footer {
+    padding: 20px;
+    color: #ddd;
+}
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+    z-index: 10;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) translateX(30px);
+    }
+}
+
+.snow {
+    pointer-events: none;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 12px;
+    }
+
+    .tree-section,
+    .controls {
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+}
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ffeeb5;
+}
+
+button.on {
+    background: #a52a4a;
+    border-color: #a52a4a;
+    color: #fff;
+}
+
+/* Slim fir tree */
+.tree.slim .layer1 {
+    border-left-width: 50px;
+    border-right-width: 50px;
+}
+
+.tree.slim .layer2 {
+    border-left-width: 75px;
+    border-right-width: 75px;
+}
+
+.tree.slim .layer3 {
+    border-left-width: 100px;
+    border-right-width: 100px;
+}
+
+/* Round cloud tree */
+.tree.cloud .layer {
+    border: none;
+    background: #16734a;
+    border-radius: 50%;
+    width: 150px;
+    height: 130px;
+}
+
+.tree.cloud .layer1 {
+    top: 35px;
+    width: 100px;
+    height: 100px;
+}
+
+.tree.cloud .layer2 {
+    top: 125px;
+    width: 190px;
+    height: 130px;
+}
+
+.tree.cloud .layer3 {
+    top: 220px;
+    width: 260px;
+    height: 150px;
+}
+/* Pine and Slim Fir */
+.tree.pine .layer,
+.tree.slim .layer {
+    background: transparent !important;
+    border-bottom-style: solid;
+}
+
+/* Slim Fir - narrow shape */
+.tree.slim .layer1 {
+    border-left-width: 50px;
+    border-right-width: 50px;
+}
+
+.tree.slim .layer2 {
+    border-left-width: 75px;
+    border-right-width: 75px;
+}
+
+.tree.slim .layer3 {
+    border-left-width: 100px;
+    border-right-width: 100px;
+}
+
+/* Round tree */
+.tree.cloud .layer {
+    border: none !important;
+    border-radius: 50%;
+}
