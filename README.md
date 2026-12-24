@@ -1,4 +1,4 @@
-# 🎄 Christmas Tree Studio
+# 🎄Interactive Christmas Tree
 
 Create Your Own Magical Christmas Tree! ✨
 
